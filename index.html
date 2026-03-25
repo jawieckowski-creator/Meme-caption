@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meme Caption Studio</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#111827" />
+    <link rel="icon" href="./app-icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./app-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Meme Caption Studio</h1>
+
+      <section class="controls">
+        <label class="field">
+          <span>Upload image</span>
+          <input id="imageUpload" type="file" accept="image/*" />
+        </label>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div class="panelTitle">Text layers</div>
+            <button id="addLayerBtn" type="button" class="btnSecondary" disabled>Add text</button>
+          </div>
+
+          <div class="layerGrid">
+            <div class="layerListWrap">
+              <div class="hint">Tap a layer to edit it. Drag layers directly on the meme.</div>
+              <div id="layerList" class="layerList" role="list"></div>
+            </div>
+
+            <div class="layerEditor" aria-live="polite">
+              <label class="field">
+                <span>Selected layer text</span>
+                <input id="layerText" type="text" placeholder="ENTER TEXT" maxlength="120" disabled />
+              </label>
+
+              <div class="row">
+                <label class="field">
+                  <span>Font size</span>
+                  <input id="layerFontSize" type="range" min="12" max="120" step="1" value="48" disabled />
+                </label>
+
+                <label class="field">
+                  <span>Align</span>
+                  <select id="layerAlign" disabled>
+                    <option value="center">Center</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="row">
+                <label class="field">
+                  <span>Fill</span>
+                  <input id="layerFill" type="color" value="#ffffff" disabled />
+                </label>
+                <label class="field">
+                  <span>Stroke</span>
+                  <input id="layerStroke" type="color" value="#000000" disabled />
+                </label>
+                <label class="field">
+                  <span>Stroke width</span>
+                  <input id="layerStrokeWidth" type="range" min="0" max="18" step="1" value="4" disabled />
+                </label>
+              </div>
+
+              <div class="row rowActions">
+                <button id="bringForwardBtn" type="button" class="btnSecondary" disabled>Bring forward</button>
+                <button id="sendBackBtn" type="button" class="btnSecondary" disabled>Send back</button>
+                <button id="deleteLayerBtn" type="button" class="btnDanger" disabled>Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview">
+        <canvas id="memeCanvas" width="900" height="600"></canvas>
+
+        <div class="actions">
+          <button id="downloadBtn" type="button" disabled>Download Meme</button>
+        </div>
+
+        <p id="status" class="status">Upload an image to begin.</p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js');
+      }
+    </script>
+  </body>
+</html>
